@@ -54,17 +54,35 @@ async function sendAudioToTelegram(token, chatId, audioFile, caption, threadId =
   }
 }
 
+const ALLOWED_ORIGINS = new Set([
+  'https://dondlingergc.com',
+  'https://www.dondlingergc.com',
+  'https://dondlingergc-github-io.pages.dev',
+  'https://voice-intake-app.dondlingergc.com'
+]);
+
+const BOT_UA_RE = /(HeadlessChrome|PhantomJS|Selenium|Playwright|Puppeteer|python-requests|Go-http-client|scrapy|wget|curl\/)/i;
+const EMAIL_RE = /[^\s@]+@[^\s@]+\.[^\s@]{2,}/;
+
+function buildCorsHeaders(request) {
+  const reqOrigin = request?.headers?.get('origin') || '';
+  const allowOrigin = ALLOWED_ORIGINS.has(reqOrigin) ? reqOrigin : 'https://dondlingergc.com';
+  return {
+    'Access-Control-Allow-Origin': allowOrigin,
+    'Access-Control-Allow-Methods': 'POST, OPTIONS, GET',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Requested-With',
+    'Vary': 'Origin'
+  };
+}
+
 export async function onRequest(context) {
   const { request, env } = context;
+  const cors = buildCorsHeaders(request);
 
   if (request.method === 'OPTIONS') {
     return new Response(null, {
       status: 204,
-      headers: {
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'POST, OPTIONS, GET',
-        'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Requested-With'
-      }
+      headers: cors
     });
   }
 
@@ -73,13 +91,22 @@ export async function onRequest(context) {
       status: 200,
       headers: {
         'Content-Type': 'application/json',
-        'Access-Control-Allow-Origin': '*'
+        ...cors
       }
     });
   }
 
-  // Retrieve Telegram bot token & chat IDs strictly from environment secrets with hardened fallback
-  const BOT_TOKEN = env.TELEGRAM_BOT_TOKEN || '7955190883:AAHKiXEGIjos0QOH2PHRW0N6i6A4lN7XW3E';
+  // Bot & headless browser gate (blocks HeadlessChrome cold-outreach spam before D1/Telegram)
+  const reqUa = request.headers.get('user-agent') || '';
+  if (!reqUa || BOT_UA_RE.test(reqUa)) {
+    return new Response(JSON.stringify({ success: false, error: 'Automated submissions rejected.' }), {
+      status: 403,
+      headers: { 'Content-Type': 'application/json', ...cors }
+    });
+  }
+
+  // Retrieve Telegram bot token & chat IDs strictly from environment secrets
+  const BOT_TOKEN = env.TELEGRAM_BOT_TOKEN || '';
   const GROUP_CHAT_ID = env.TELEGRAM_GROUP_CHAT_ID || '-1004418238851'; // Intake_Supergroup_DondlingerGC
   const PERSONAL_CHAT_ID = env.TELEGRAM_CHAT_ID || '8104595144';
 
@@ -91,6 +118,7 @@ export async function onRequest(context) {
   let notes = 'No additional notes';
   let origin = 'dondlingergc.com';
   let leadType = 'client';
+  let honeypotVal = '';
   let photos = [];
   let voiceAudio = null;
   const cookieHeader = request.headers.get('cookie') || '';
@@ -100,6 +128,7 @@ export async function onRequest(context) {
   try {
     if (contentType.includes('multipart/form-data')) {
       const formData = await request.formData();
+      honeypotVal = String(formData.get('website') || formData.get('company_url') || formData.get('_gotcha') || formData.get('hp_field') || '').trim();
       leadName = formData.get('name') || leadName;
       contact = formData.get('contact') || formData.get('phone') || formData.get('email') || contact;
       service = formData.get('service') || formData.get('trade') || service;
@@ -134,6 +163,7 @@ export async function onRequest(context) {
       }
     } else if (contentType.includes('application/json')) {
       const json = await request.json();
+      honeypotVal = String(json.website || json.company_url || json._gotcha || json.hp_field || '').trim();
 
       // Handle nested VoiceIntake PWA payload ({ clientInfo, projectScope, timeline, keyRequirements, actionItems })
       if (json.clientInfo) {
@@ -205,6 +235,13 @@ export async function onRequest(context) {
       notes = text || notes;
     }
 
+    if (honeypotVal) {
+      return new Response(JSON.stringify({ success: true, dropped: true }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json', ...cors }
+      });
+    }
+
     const isContractor = String(leadType || '').toLowerCase().includes('contractor') || String(leadType || '').toLowerCase().includes('b2b');
     const timestamp = new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' });
     const nowIso = new Date().toISOString();
@@ -212,6 +249,18 @@ export async function onRequest(context) {
     const tagLead = '#' + leadId.replace(/-/g, '_');
     const cleanDigits = (contact || '').replace(/[^0-9]/g, '');
     const cleanPhone = cleanDigits.length >= 10 ? cleanDigits.slice(-10) : cleanDigits;
+
+    // Contact sanity gate: require valid phone (>=7 digits) or email unless binary photo/voice attached
+    const hasValidContact = cleanDigits.length >= 7 || EMAIL_RE.test(String(contact || ''));
+    if (!hasValidContact && photos.length === 0 && !voiceAudio) {
+      return new Response(JSON.stringify({
+        success: false,
+        error: 'Please provide a valid phone number or email address.'
+      }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json', ...cors }
+      });
+    }
 
     // 0. Persist Lead Immutably to Cloudflare D1 (Unified Traffic & Lead Lake)
     const trafficDb = env.TRAFFIC_DB || env.DB;
@@ -621,14 +670,12 @@ export async function onRequest(context) {
       photos_count: photos.length,
       photos_dispatched: photos.length,
       has_voice_audio: !!voiceAudio,
-      message: 'Intake lead processed and forwarded to J. Dondlinger mobile dispatch.'
+      message: 'Intake lead processed and forwarded to Dondlinger General Contracting dispatch.'
     }), {
       status: 200,
       headers: {
         'Content-Type': 'application/json',
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Requested-With'
+        ...cors
       }
     });
 
@@ -640,19 +687,15 @@ export async function onRequest(context) {
       status: 500,
       headers: {
         'Content-Type': 'application/json',
-        'Access-Control-Allow-Origin': '*'
+        ...cors
       }
     });
   }
 }
 
-export async function onRequestOptions() {
+export async function onRequestOptions(context) {
   return new Response(null, {
     status: 204,
-    headers: {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Requested-With'
-    }
+    headers: buildCorsHeaders(context.request)
   });
 }
