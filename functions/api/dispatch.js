@@ -57,8 +57,7 @@ async function sendAudioToTelegram(token, chatId, audioFile, caption, threadId =
 const ALLOWED_ORIGINS = new Set([
   'https://dondlingergc.com',
   'https://www.dondlingergc.com',
-  'https://dondlingergc-github-io.pages.dev',
-  'https://voice-intake-app.dondlingergc.com'
+  'https://dondlingergc-github-io.pages.dev'
 ]);
 
 const BOT_UA_RE = /(HeadlessChrome|PhantomJS|Selenium|Playwright|Puppeteer|python-requests|Go-http-client|scrapy|wget|curl\/)/i;
