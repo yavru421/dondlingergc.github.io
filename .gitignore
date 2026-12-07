@@ -91,3 +91,6 @@ videos/*
 # Build & scratch artifacts
 _worker.bundle
 scratch/
+publish_blazor/
+DondlingerGcBlazor/
+website_images_by_page/

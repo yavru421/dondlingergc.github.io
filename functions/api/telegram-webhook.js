@@ -1,7 +1,6 @@
 // Cloudflare Pages Function: /api/telegram-webhook
 // Ingests replies from John Dondlinger (Owner) & Crew via Telegram and bridges them live into the client's web chat session.
 
-const BOT_TOKEN = '7955190883:AAHKiXEGIjos0QOH2PHRW0N6i6A4lN7XW3E';
 const PERSONAL_CHAT_ID = 8104595144; // John Dondlinger personal Telegram ID
 
 async function initChatDb(db) {
@@ -42,11 +41,17 @@ async function saveMessage(db, msg) {
 
 export async function onRequest(context) {
   const { request, env } = context;
-  const token = env.TELEGRAM_BOT_TOKEN || BOT_TOKEN;
+  const token = env.TELEGRAM_BOT_TOKEN || '';
   const db = env.DB || null;
 
   // 1. GET: Diagnostics or Webhook Self-Registration
   if (request.method === 'GET') {
+    if (!token) {
+      return new Response(JSON.stringify({ error: 'TELEGRAM_BOT_TOKEN not configured' }), {
+        status: 500,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
     const url = new URL(request.url);
     const action = url.searchParams.get('action') || url.searchParams.get('setup');
 
@@ -125,8 +130,8 @@ export async function onRequest(context) {
 
       const senderRole = isOwner ? 'owner' : 'worker';
       const senderName = isOwner 
-        ? 'John Dondlinger (Owner)' 
-        : ((from.first_name || 'DGC Crew') + ' (Crew)');
+        ? 'Dondlinger General Contracting' 
+        : 'DGC Dispatch';
 
       await initChatDb(db);
 
@@ -142,7 +147,7 @@ export async function onRequest(context) {
       await saveMessage(db, newMsg);
 
       // Confirm to John in Telegram that his reply was sent to the client
-      if (chatId) {
+      if (chatId && token) {
         try {
           const ackText = isOwner
             ? `🛡️ <b>Relayed live to client:</b>\n"<i>${escapeHtml(cleanText)}</i>"`

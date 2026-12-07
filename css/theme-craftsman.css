@@ -1,0 +1,214 @@
+/* ==========================================================================
+   DGC THEME v5 — "CRAFTSMAN" (layered over style.css v4, non-destructive)
+   Warm paper • Walnut ink • Forest green • Copper accent • Serif headlines
+   Rollback: remove the theme-craftsman.css <link> from index.html.
+   ========================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  --bg-black: #f3ece0;          /* warm paper */
+  --bg-surface: #ebe2d2;
+  --bg-card: #fbf7ef;           /* cream card */
+  --bg-card-hover: #fffdf8;
+  --border-subtle: #d9cdb8;     /* tan hairline */
+  --border-active: #b4602b;
+
+  --text-main: #2a211a;         /* walnut ink */
+  --text-muted: #5f5242;
+  --text-dim: #8a7a66;
+
+  --accent-green: #2f5a43;      /* forest */
+  --accent-green-hover: #234434;
+  --accent-green-soft: rgba(47, 90, 67, 0.10);
+  --accent-green-glow: rgba(47, 90, 67, 0);   /* kill neon glow */
+  --copper: #b4602b;
+  --copper-soft: rgba(180, 96, 43, 0.12);
+
+  --font-sans: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --shadow-soft: 0 1px 2px rgba(60, 40, 20, 0.06), 0 8px 24px rgba(60, 40, 20, 0.08);
+}
+
+body {
+  background-color: var(--bg-black);
+  background-image:
+    radial-gradient(1200px 500px at 85% -10%, rgba(180, 96, 43, 0.08), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(47, 90, 67, 0.08), transparent 60%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+/* ---- Layout: break out of the narrow phone column on larger screens ---- */
+.app-container { max-width: 1120px; padding: 20px 24px; }
+@media (min-width: 900px) {
+  .view-stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .view-stage > .contractor-hero-card,
+  .view-stage > .menu-prompt,
+  .view-stage > .breadcrumb-bar,
+  .view-stage > .service-map-card,
+  .view-stage > .quote-form-wrap,
+  .view-stage > .estimator-panel { grid-column: 1 / -1; }
+  .packages-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .contractor-hero-card { padding: 44px 48px; }
+  .hero-main-title { font-size: 44px; max-width: 18ch; }
+  .hero-body-text { font-size: 16px; max-width: 60ch; }
+  .hero-trust-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ---- Typography ---- */
+.hero-main-title, .project-title, .card-title, .package-title, .brand-name,
+.ballpark-price, .package-price, .chat-header-title {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+.hero-main-title { font-size: 28px; line-height: 1.12; font-weight: 800; }
+.menu-prompt, .section-label-strip, .project-location, .hero-badge-tag, .brand-sub, .brand-territory {
+  letter-spacing: 0.14em;
+  color: var(--copper);
+}
+.text-green { color: var(--copper); font-style: italic; }
+
+/* ---- Header ---- */
+.app-header {
+  background: rgba(243, 236, 224, 0.92);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.brand-name { color: var(--text-main); }
+.brand-name span.green-dot { background: var(--copper); box-shadow: none; }
+.btn-header-call, .btn-direct-dial {
+  background: var(--accent-green);
+  color: #fbf7ef;
+  border: 1px solid var(--accent-green);
+}
+.btn-header-call:hover, .btn-header-call:active,
+.btn-direct-dial:hover, .btn-direct-dial:active { background: var(--copper); border-color: var(--copper); color: #fff; }
+.btn-header-chat {
+  background: transparent; color: var(--accent-green); border: 1.5px solid var(--accent-green); box-shadow: none;
+}
+.btn-header-chat:hover, .btn-header-chat:active { background: var(--accent-green); color: #fbf7ef; box-shadow: none; }
+
+/* ---- Hero ---- */
+.contractor-hero-card {
+  background:
+    linear-gradient(135deg, rgba(255, 253, 248, 0.9), rgba(235, 226, 210, 0.9)),
+    repeating-linear-gradient(90deg, rgba(120, 90, 50, 0.03) 0 2px, transparent 2px 14px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+}
+.contractor-hero-card::after { background: radial-gradient(circle, rgba(180, 96, 43, 0.14) 0%, transparent 70%); }
+.hero-status-pill { background: var(--copper-soft); border-color: rgba(180, 96, 43, 0.35); color: var(--copper); }
+.live-pulse, .chat-live-pulse, .chat-pulse-dot { background: var(--copper); box-shadow: none; animation: none; }
+.hero-body-text strong { color: var(--text-main); }
+.trust-badge { background: #fffdf8; border-color: var(--border-subtle); color: var(--text-main); }
+
+/* ---- Cards / surfaces ---- */
+.tactile-card-btn, .project-card, .package-card, .contact-card, .estimator-panel,
+.service-map-card, .quick-call-strip, .quote-form-wrap, .project-video-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  box-shadow: var(--shadow-soft);
+}
+.tactile-card-btn:hover, .tactile-card-btn:active, .contact-card:hover, .package-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--copper);
+  box-shadow: 0 2px 4px rgba(60, 40, 20, 0.08), 0 14px 32px rgba(60, 40, 20, 0.14);
+  transform: translateY(-2px);
+}
+.tactile-card-btn:hover::before, .tactile-card-btn:active::before { background: var(--copper); }
+.card-icon, .contact-card-icon { background: var(--bg-surface); border-color: var(--border-subtle); color: var(--accent-green); }
+.card-arrow { color: var(--copper); }
+.project-card-header { border-bottom-color: var(--border-subtle); }
+.project-card { overflow: hidden; }
+.slide-img { transition: transform 0.6s ease; }
+.project-card:hover .slide-img { transform: scale(1.03); }
+.package-card.featured { background: #f4efe0; border-color: var(--accent-green); border-top: 3px solid var(--copper); }
+.project-ballpark-tag { background: var(--bg-surface); border-color: var(--border-subtle); border-left-color: var(--copper); }
+.ballpark-price, .package-price { color: var(--accent-green); }
+.package-title, .card-title, .project-title { color: var(--text-main); }
+.package-tag, .town-chip.active, .town-chip:hover, .trade-pill.active { background: var(--copper-soft); color: var(--copper); border-color: var(--copper); }
+
+/* ---- Buttons ---- */
+.btn-action-quote, .btn-submit-lead, .chat-send-btn, .slider-val-badge {
+  background: var(--accent-green); color: #fbf7ef; border-color: var(--accent-green);
+  letter-spacing: 0.02em;
+}
+.btn-action-quote:hover, .btn-submit-lead:hover, .chat-send-btn:hover { background: var(--copper); border-color: var(--copper); box-shadow: none; }
+.btn-action-text, .btn-select-package, .btn-back-crumb {
+  background: transparent; color: var(--text-main); border: 1px solid var(--border-subtle);
+}
+.btn-action-text:hover, .btn-back-crumb:hover { border-color: var(--copper); color: var(--copper); }
+.btn-select-package:hover { background: var(--copper); border-color: var(--copper); color: #fff; }
+.crumb-trail span.active { color: var(--copper); }
+
+/* ---- Pills / chips ---- */
+.trade-pill, .town-chip { background: #fffdf8; color: var(--text-main); border-color: var(--border-subtle); }
+.trade-pill:hover, .trade-pill:active { background: var(--copper-soft); border-color: var(--copper); color: var(--copper); }
+
+/* ---- Slideshow ---- */
+.slide-badge.before { background: rgba(42, 33, 26, 0.78); color: #f3ece0; border-color: transparent; }
+.slide-badge.after { background: var(--copper); color: #fff; border-color: var(--copper); box-shadow: none; }
+.slide-counter { background: rgba(42, 33, 26, 0.7); color: #f3ece0; border-color: transparent; }
+.slide-caption-bar { background: linear-gradient(to top, rgba(42, 33, 26, 0.88), transparent); color: #fbf7ef; }
+.slide-nav-btn { background: rgba(251, 247, 239, 0.9); color: var(--text-main); border-color: var(--border-subtle); }
+.slide-nav-btn:hover { background: var(--copper); color: #fff; border-color: var(--copper); }
+.hero-media-wrapper, .service-area-svg { border-color: var(--border-subtle); background: var(--bg-surface); }
+.hero-image-overlay { background: linear-gradient(180deg, transparent, rgba(42, 33, 26, 0.9)); }
+.hero-badge-tag { color: #e0b48f; }
+.hero-badge-loc { color: #fbf7ef; }
+.video-header-tag { background: var(--bg-surface); color: var(--copper); border-bottom-color: var(--border-subtle); }
+
+/* ---- Forms ---- */
+.form-input, .chat-input-field {
+  background: #fffdf8; color: var(--text-main); border: 1px solid var(--border-subtle);
+}
+.form-input:focus, .chat-input-field:focus { border-color: var(--accent-green); box-shadow: 0 0 0 3px rgba(47, 90, 67, 0.15); }
+.file-box-label { background: var(--bg-surface); border-color: var(--border-subtle); }
+.file-box-label:hover { background: var(--copper-soft); border-color: var(--copper); }
+.status-alert.success { background: rgba(47, 90, 67, 0.12); border-color: var(--accent-green); color: var(--accent-green); }
+.range-slider { accent-color: var(--copper); }
+.pourready-banner { background: var(--bg-card); color: var(--text-main); border-color: var(--border-subtle); border-left-color: var(--copper); }
+
+/* ---- Chat ---- */
+.chat-launcher { background: var(--accent-green); border-color: var(--accent-green); box-shadow: var(--shadow-soft); }
+.chat-launcher:hover, .chat-launcher:active { background: var(--copper); border-color: var(--copper); }
+.chat-launcher-text { color: #fbf7ef; }
+.chat-modal, .chat-dropdown-panel {
+  background: var(--bg-card); border-color: var(--border-subtle); border-top: 3px solid var(--copper);
+  box-shadow: 0 20px 60px rgba(60, 40, 20, 0.3);
+}
+.chat-modal-header, .chat-dropdown-header, .chat-input-form { background: var(--bg-surface); border-color: var(--border-subtle); }
+.chat-header-title { color: var(--text-main); }
+.chat-live-badge { background: var(--copper-soft); color: var(--copper); }
+.chat-close-btn { color: var(--text-muted); }
+.chat-close-btn:hover { color: var(--text-main); background: var(--border-subtle); }
+.chat-messages-container { background: var(--bg-black); }
+.chat-bubble.client { background: var(--accent-green); color: #fbf7ef; border-color: var(--accent-green); }
+.chat-bubble.worker { background: #fffdf8; color: var(--text-main); border-color: var(--border-subtle); }
+.chat-bubble.owner { background: #f4e6d6; color: var(--text-main); border: 1px solid var(--copper); box-shadow: none; }
+.chat-bubble.client .chat-bubble-sender { color: #cfe3d6; }
+.chat-bubble.worker .chat-bubble-sender, .chat-bubble.owner .chat-bubble-sender { color: var(--copper); }
+
+/* ---- Motion: gentle staggered rise-in instead of neon pulses ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .view-stage > * { animation: craftRise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .view-stage > *:nth-child(2) { animation-delay: 0.06s; }
+  .view-stage > *:nth-child(3) { animation-delay: 0.12s; }
+  .view-stage > *:nth-child(4) { animation-delay: 0.18s; }
+  .view-stage > *:nth-child(n+5) { animation-delay: 0.24s; }
+}
+@keyframes craftRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ---- New Chat button ---- */
+.btn-new-chat {
+  background: transparent; color: var(--accent-green); border: 1px solid var(--accent-green);
+  padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.btn-new-chat:hover, .btn-new-chat:active { background: var(--accent-green); color: #fbf7ef; }

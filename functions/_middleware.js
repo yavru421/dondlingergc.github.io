@@ -61,6 +61,11 @@ export async function onRequest(context) {
   const { request, next } = context;
   const url = new URL(request.url);
 
+  // 0. Block internal schema/script/config files from public access
+  if (/\.(sql|py|sln|toml|env|bak|log)$/i.test(url.pathname)) {
+    return new Response('Not Found', { status: 404 });
+  }
+
   // 1. Strict RFC 9309 robots.txt route handler
   if (url.pathname === '/robots.txt') {
     const robotsTxt = `# Public Crawler & Search Engine Policy
@@ -88,8 +93,9 @@ Sitemap: https://dondlingergc.com/sitemap.xml
 > Direct Phone / Text: (715) 459-3050
 > Email: dondlingergeneralcontracting@gmail.com
 > Main Website: https://dondlingergc.com
-> Instant Estimate Calculator: https://dondlingergc.com/#estimate
-> Recent Projects Portfolio: https://dondlingergc.com/projects.html
+> Turnkey Packages & Pricing: https://dondlingergc.com/#pricing
+> Authentic Project Portfolio: https://dondlingergc.com/#work
+> Request Written Quote: https://dondlingergc.com/#quote
 
 ## Service Areas
 - Wisconsin Rapids, Biron & Rudolph, WI (54494, 54495)
@@ -108,7 +114,7 @@ Sitemap: https://dondlingergc.com/sitemap.xml
 
 ## Direct Inquiries & Contact
 - Phone / SMS: (715) 459-3050
-- Web Quote Form: https://dondlingergc.com/intake.html
+- Web Quote Form: https://dondlingergc.com/#quote
 `;
     return new Response(request.method === 'HEAD' ? null : llmsTxt, {
       status: 200,
@@ -132,9 +138,9 @@ Sitemap: https://dondlingergc.com/sitemap.xml
           "name": "Dondlinger General Contracting LLC",
           "alternateName": "Dondlinger GC",
           "url": "https://dondlingergc.com",
-          "logo": "https://dondlingergc.com/dondlinger_logo.png",
-          "image": "https://dondlingergc.com/images/projects/IMG_4801.webp",
-          "description": "Owner-operated residential and light-commercial general contractor in Wisconsin Rapids, WI serving Wood, Portage, Marathon, and Adams counties. Specializing in 4,000+ PSI concrete flatwork, Level 5 drywall & drop ceilings, custom composite & treated decks on 48-inch frost footings, structural framing, LP SmartSide & vinyl siding, custom brake-metal trim, replacement windows & doors, and full remodels. Direct quotes: (715) 459-3050.",
+          "logo": "https://dondlingergc.com/dgc_logo_mark.png",
+          "image": "https://dondlingergc.com/images/projects/concrete_curved_finished.webp",
+          "description": "Residential and light-commercial general contractor in Wisconsin Rapids, WI serving Wood, Portage, Marathon, and Adams counties. Specializing in 4,000+ PSI concrete flatwork, Level 5 drywall & drop ceilings, custom composite & treated decks on 48-inch frost footings, structural framing, LP SmartSide & vinyl siding, custom brake-metal trim, replacement windows & doors, and full remodels. Direct quotes: (715) 459-3050.",
           "telephone": "+1-715-459-3050",
           "email": "dondlingergeneralcontracting@gmail.com",
           "priceRange": "$$",

@@ -1,8 +1,8 @@
 {
-  "version": "3.0.0",
-  "updated_at": "2026-11-06T08:15:00-06:00",
+  "version": "5.0.0",
+  "updated_at": "2026-11-22T18:30:00-06:00",
   "contractor": "Dondlinger General Contracting LLC",
-  "territory": "Central Wisconsin (Wisconsin Rapids, Stevens Point, Plover, Wood & Portage Counties)",
+  "territory": "Central Wisconsin (Wisconsin Rapids, Stevens Point, Plover, Marshfield, Wood & Portage Counties)",
   "license": "Wisconsin SPS 321 Dwelling Contractor Certified",
   "contact": {
     "phone": "(715) 459-3050",
@@ -14,99 +14,61 @@
       "id": "concrete",
       "name": "Concrete Flatwork",
       "icon": "🧱",
-      "tagline": "4,000 PSI air-entrained flatwork, compacted granular base, epoxied rebar dowels, and hand-tooled control joints grooved during the pour.",
+      "tagline": "4,000 PSI air-entrained ready-mix, compacted dense-graded base, epoxied #4 rebar pins, and hand-tooled control joints grooved during the pour.",
       "featured_video": "videos/stevenspoint_sidewalk_v8.mp4",
       "projects": [
         {
-          "id": "concrete-walkway-cooper",
-          "title": "Curved Entry Walkway & Dry-Stack Stone Wall Reset",
-          "location": "Wisconsin Rapids, WI (Cooper Job)",
-          "scope": "Subgrade excavation, laser grading, 4-inch compacted dense-graded granular base (DGB), poured curved sidewalk with epoxied rebar foundation pins, hand-tooled control joints grooved during the pour, and landscape retaining wall reconstruction.",
+          "id": "concrete-curved-walkway",
+          "title": "Curved Entry Walkway & Retaining Wall Reset",
+          "location": "Wisconsin Rapids, WI",
+          "scope": "Excavated failing entry walk, compacted dense-graded granular base, radiused curved formwork, 4,000 PSI air-entrained pour with hand-tooled control joints and brushed broom finish, and rebuilt dry-stack stone retaining wall plumb to grade.",
           "specs": [
-            "4,000 PSI Badgerland ready-mix with 6% air-entrainment",
-            "4\" mechanically compacted crushed gravel base",
-            "Epoxied #4 structural rebar dowels pinned into foundation",
-            "Hand-tooled control joints grooved during pour with non-slip brushed broom finish"
+            "4,000 PSI air-entrained ready-mix with fiber reinforcement",
+            "4\" mechanically compacted dense-graded granular base (DGB)",
+            "Epoxied #4 rebar dowels pinned into existing masonry",
+            "Hand-tooled control joints grooved wet with non-slip broom finish"
           ],
           "ballpark": "$3,200 – $5,400 turnkey walkway & wall",
-          "video": "videos/stevenspoint_sidewalk_v8.mp4",
           "slides": [
             {
               "type": "before",
               "label": "SUBGRADE & FORMS",
-              "src": "images/projects/concrete_cooper_prep.webp",
-              "caption": "Excavated subgrade, compacted DGB granular base, and flexible radiused formwork set before placement."
+              "src": "images/projects/concrete_curved_prep.webp",
+              "caption": "Excavated subgrade, curved radiused formwork, and dismantled retaining wall blocks staged prior to concrete placement."
             },
             {
               "type": "after",
               "label": "POURED & FINISHED ✓",
-              "src": "images/projects/concrete_cooper_finished.webp",
-              "caption": "Poured curved walkway with clean hand-tooled joints and brushed broom finish tying into reset stone retaining wall."
+              "src": "images/projects/concrete_curved_finished.webp",
+              "caption": "Finished curved entry walkway with crisp hand-tooled control joints, brushed broom finish, and reset dry-stack stone retaining wall."
             }
           ]
         },
         {
-          "id": "concrete-sidewalk-stevenspoint",
-          "title": "Poured Sidewalk Flatwork & Form Preparation",
-          "location": "Stevens Point, WI (Lakeshore Job)",
-          "scope": "Demolition of failing walkway, subgrade excavation, compacted base, formwork alignment, and 4,000 PSI air-entrained pour with hand-tooled joints.",
+          "id": "concrete-entry-pad",
+          "title": "Brushed Entry Landing & Sidewalk Flatwork",
+          "location": "Stevens Point & Plover, WI",
+          "scope": "Formwork alignment, compacted granular base, epoxied tie-ins to existing steps and walk, and 4,000 PSI brushed concrete landing with clean edged border margins.",
           "specs": [
-            "4,000 PSI air-entrained Badgerland mix with fiber reinforcement",
-            "Continuous #4 rebar grid pinned into existing slab",
-            "Hand-tooled groover joints during pour with crisp border edger lines",
+            "4,000 PSI exterior air-entrained concrete mix",
+            "Laser-pitched drainage slope away from entry foundation",
+            "Hand-tooled relief joints and crisp picture-frame border edging",
             "Uniform non-slip architectural broom texture"
           ],
-          "ballpark": "$2,500 – $4,800 turnkey walkway",
+          "ballpark": "$2,400 – $4,600 turnkey pad & walk",
           "video": "videos/stevenspoint_sidewalk_v8.mp4",
           "slides": [
             {
-              "type": "before",
-              "label": "PREPARATION & FORMWORK",
-              "src": "images/projects/stevenspoint_sidewalk_prep.webp",
-              "caption": "Formwork, subgrade excavation, and expansion joint prep set on Lakeshore Drive before ready-mix truck delivery."
+              "type": "after",
+              "label": "BRUSHED & TOOLED ✓",
+              "src": "images/projects/concrete_porch_finished.webp",
+              "caption": "Finished brushed concrete front porch pad and walk with crisp bordered margins and hand-tooled control joints."
             },
             {
-              "type": "after",
-              "label": "TOOLED & BRUSHED PAD ✓",
-              "src": "images/projects/stevenspoint_sidewalk_finished.webp",
-              "caption": "Poured 4,000 PSI brushed concrete with hand-tooled control joints grooved during the pour and clean bordered edges."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "drywall",
-      "name": "Drywall & Ceilings",
-      "icon": "📐",
-      "tagline": "Precision Sheetrock hanging, Level 4/5 smooth finishes, suspended acoustical grid, and mechanical HVAC drop soffits.",
-      "featured_video": "videos/drywall_soffit_miller.mp4",
-      "projects": [
-        {
-          "id": "drywall-mechanical-soffit-miller",
-          "title": "Chuck Miller Garage Ceiling & HVAC Mechanical Soffit",
-          "location": "Central Wisconsin (Chuck Miller Job)",
-          "scope": "Suspended framing cradle around overhead HVAC ductwork and electrical rough-ins, 5/8-inch Sheetrock installation, corner bead, multi-coat mudding, and smooth sanded ceiling finish.",
-          "specs": [
-            "2x4 suspended soffit framing cradle tied directly into ceiling joists",
-            "5/8\" Type X fire-rated drywall fastened with bugle-head screws",
-            "Reinforced corner bead with multi-coat feathering and smooth skim",
-            "Integrated mechanical ventilation access"
-          ],
-          "ballpark": "$1,400 – $2,800 turnkey soffit & ceiling",
-          "video": "videos/drywall_soffit_miller.mp4",
-          "slides": [
-            {
               "type": "before",
-              "label": "FRAMING & CRADLE",
-              "src": "images/projects/miller_soffit_framing.webp",
-              "caption": "Overhead HVAC ductwork with custom 2x4 framing cradle built tight to ceiling joists."
-            },
-            {
-              "type": "after",
-              "label": "DRYWALL FINISHED ✓",
-              "src": "images/projects/miller_soffit_finished.webp",
-              "caption": "Sheetrock hung, taped, and finished smooth across ceiling and mechanical drop."
+              "label": "FRESH POUR & JOINTING",
+              "src": "images/projects/concrete_landing_pour.webp",
+              "caption": "Freshly placed angled entry pad tied cleanly into existing concrete walk before curing."
             }
           ]
         }
@@ -114,63 +76,203 @@
     },
     {
       "id": "framing",
-      "name": "Structural Framing & Additions",
+      "name": "Structural Framing",
       "icon": "🏗️",
-      "tagline": "Wisconsin SPS 321 code compliance, engineered roof trusses, two-story additions, and structural envelope builds.",
+      "tagline": "Wisconsin SPS 321 code-compliant additions, engineered LVL beams, LP WeatherLogic sheathing, and stamped roof truss tie-ins.",
       "featured_video": "videos/two_story_addition_framing.mp4",
       "projects": [
         {
           "id": "framing-two-story-addition",
-          "title": "Two-Story Residential Addition & Shell Framing",
-          "location": "Central Wisconsin (Dickman Job)",
-          "scope": "Mudsill tie-in to existing foundation, engineered LVL floor carrying beams, full 2-story 2x6 exterior wall framing, LP WeatherLogic air and water barrier sheathing, and spider boom lift staging.",
+          "title": "Two-Story Residential Addition & Roof Truss Tie-In",
+          "location": "Central Wisconsin",
+          "scope": "Full two-story residential addition shell: anchor-bolted treated mudsills, engineered floor framing, 2x6 exterior walls wrapped in LP WeatherLogic structural sheathing, Alliance windows, and engineered roof trusses tied cleanly into the existing roofline.",
           "specs": [
             "Wisconsin SPS 321 Uniform Dwelling Code structural compliance",
-            "LP WeatherLogic water-resistive barrier sheathing with factory-taped seams",
-            "Engineered LVL floor carrying beams and multi-ply window/door headers",
-            "Factory-engineered roof truss system anchored with hurricane ties"
+            "LP WeatherLogic air & water barrier sheathing with taped seams",
+            "Engineered LVL carrying beams and multi-ply window/door headers",
+            "Clear-span roof trusses anchored with Simpson hurricane ties"
           ],
           "ballpark": "$180 – $310 / sq ft turnkey shell",
           "video": "videos/two_story_addition_framing.mp4",
           "slides": [
             {
+              "type": "after",
+              "label": "ENCLOSED TWO-STORY SHELL ✓",
+              "src": "images/projects/two_story_addition/IMG_2071.webp",
+              "caption": "Two-story addition enclosed in LP WeatherLogic with windows set and towable boom lift staged on site."
+            },
+            {
               "type": "before",
               "label": "FIRST-FLOOR FRAMING",
               "src": "images/projects/two_story_addition/IMG_2009.webp",
-              "caption": "First-floor wall framing and floor joist tie-in with towable boom lift staged in yard."
+              "caption": "First-floor 2x6 wall framing, floor joist system, and foundation tie-in."
             },
             {
               "type": "after",
-              "label": "TWO-STORY SHELL ENCLOSED ✓",
-              "src": "images/projects/two_story_addition/IMG_2071.webp",
-              "caption": "Completed two-story addition shell enclosed in LP WeatherLogic with Alliance windows installed."
+              "label": "ROOF TRUSSES TIED IN ✓",
+              "src": "images/projects/two_story_addition/IMG_2158.webp",
+              "caption": "Engineered roof trusses set, hurricane-clipped, and framed into the existing home valley."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "siding",
+      "name": "Siding & Exterior Trim",
+      "icon": "🏠",
+      "tagline": "Full exterior tear-offs, continuous foam insulation, lap & board-and-batten siding, scalloped gables, and custom aluminum trim wraps.",
+      "projects": [
+        {
+          "id": "siding-two-story-overhaul",
+          "title": "Whole-House Two-Story Siding & Scalloped Gable Trim",
+          "location": "Central Wisconsin",
+          "scope": "Complete siding tear-off down to foil-faced rigid foam insulation, slate blue lap siding, wide white corner trim posts, custom brake-metal window casing wraps, continuous vented soffits, and white scalloped gable accents.",
+          "specs": [
+            "Complete exterior strip down to continuous foam insulation barrier",
+            "Heavy-gauge slate blue lap siding with wide white corner posts",
+            "Precision on-site aluminum window casing & fascia wraps",
+            "White decorative scalloped shake gables and vented soffits"
+          ],
+          "ballpark": "$14,000 – $24,000 whole-house envelope",
+          "slides": [
+            {
+              "type": "before",
+              "label": "TEAR-OFF SUBSTRATE",
+              "src": "images/projects/IMG_4349.webp",
+              "caption": "Full exterior stripped down to continuous silver foil-faced rigid insulation before siding and trim installation."
+            },
+            {
+              "type": "after",
+              "label": "COMPLETED SIDING ✓",
+              "src": "images/projects/IMG_4801.webp",
+              "caption": "Finished dark slate blue lap siding with crisp white corner trim, custom window wraps, and scalloped upper gable."
+            },
+            {
+              "type": "after",
+              "label": "GABLE & WINDOW DETAIL ✓",
+              "src": "images/projects/IMG_4802.webp",
+              "caption": "Close-up of white scalloped gable shake, continuous vented soffit, and hemmed window casing trim."
             }
           ]
         },
         {
-          "id": "framing-roof-truss-tiein",
-          "title": "Engineered Roof Truss System & Valley Tie-In",
+          "id": "siding-multi-gable-residence",
+          "title": "Multi-Gable Navy Lap, Board-and-Batten & Stone Exterior",
           "location": "Central Wisconsin",
-          "scope": "Engineered roof truss installation, structural hurricane ties, lateral bracing, gable ladder framing, and valley tie-in to the existing home roofline.",
+          "scope": "Multi-texture exterior finish combining deep navy horizontal lap siding, vertical board-and-batten accents, gable shake panels, crisp white fascia/corner trim, and manufactured stone water table.",
           "specs": [
-            "Factory-engineered clear-span roof trusses designed for 50 lb ground snow load",
-            "Simpson Strong-Tie hurricane ties at every rafter-to-plate connection",
-            "Engineered valley framing tied into existing roofline",
-            "Spider boom lift access and fall-arrest staging"
+            "Multi-profile navy lap, vertical board-and-batten, and shake gables",
+            "Crisp white corner posts, window trim, and aluminum fascia wraps",
+            "Manufactured stone masonry water table across front & garage elevation",
+            "Weather-sealed penetrations and flashing for Wisconsin winters"
           ],
-          "ballpark": "$15 – $28 / sq ft framing package",
+          "ballpark": "$18,000 – $32,000 multi-profile exterior",
+          "slides": [
+            {
+              "type": "after",
+              "label": "COMPLETED EXTERIOR ✓",
+              "src": "images/projects/siding_navy_residence.webp",
+              "caption": "Finished custom multi-gable home exterior with navy lap siding, board-and-batten accents, gable shakes, and stone wainscot."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ceilings",
+      "name": "Steel & Acoustic Ceilings",
+      "icon": "🔩",
+      "tagline": "Bright-white 29ga Pro-Rib steel garage ceilings, suspended HVAC soffit cradles, and commercial acoustic drop-ceiling grids.",
+      "featured_video": "videos/drywall_soffit_miller.mp4",
+      "projects": [
+        {
+          "id": "ceilings-prorib-garage",
+          "title": "Insulated Garage Pro-Rib Steel Ceiling & HVAC Soffit",
+          "location": "Wisconsin Rapids, WI",
+          "scope": "Suspended 2x4 mechanical cradle framed cleanly around overhead garage HVAC ductwork, spray-foam flash air seal, batt insulation, and bright-white 29-gauge Pro-Rib steel liner panels with color-matched fasteners.",
+          "specs": [
+            "Custom 2x4 suspended cradle framing around overhead HVAC unit",
+            "Closed-cell spray foam flash seal & R-19 thermal insulation",
+            "Bright-white 29-gauge Pro-Rib steel ceiling liner panels",
+            "Crisp perimeter J-channel trim with service-ready access"
+          ],
+          "ballpark": "$3,200 – $6,200 turnkey ceiling & soffit",
+          "video": "videos/drywall_soffit_miller.mp4",
           "slides": [
             {
               "type": "before",
-              "label": "TWO-STORY SHELL STAGING",
-              "src": "images/projects/two_story_addition/IMG_2066.webp",
-              "caption": "Full two-story addition enclosed in LP WeatherLogic sheathing with towable boom lift staged in yard."
+              "label": "STAGING & INSULATION",
+              "src": "images/projects/miller_soffit_finished.webp",
+              "caption": "Rolling Baker scaffolding, open truss insulation, spray-foam air seal, and initial Pro-Rib panel run beside the HVAC cradle."
             },
             {
               "type": "after",
-              "label": "TRUSSES PLACED & TIED IN ✓",
-              "src": "images/projects/two_story_addition/IMG_2158.webp",
-              "caption": "Engineered roof trusses set, hurricane clipped, and tied directly into existing roof valley."
+              "label": "PRO-RIB LINER COMPLETE ✓",
+              "src": "images/projects/miller_soffit_framing.webp",
+              "caption": "Completed bright-white Pro-Rib steel ceiling panels fastened cleanly across truss chords and trimmed flush to the framed HVAC soffit."
+            }
+          ]
+        },
+        {
+          "id": "ceilings-commercial-acoustic",
+          "title": "Commercial Suspended Acoustic Drop Ceiling Overhaul",
+          "location": "Central Wisconsin",
+          "scope": "Large-span commercial acoustic ceiling tile replacement and grid alignment across active entertainment venue, coordinating cleanly around recessed troffer lighting, ceiling fans, and HVAC registers.",
+          "specs": [
+            "Commercial 2x4 suspended acoustic tile installation across wide span",
+            "Clean cuts around recessed troffer lighting, diffusers, and fans",
+            "Staged phasing to keep commercial space clean and operational",
+            "Bright uniform reflectance and improved room acoustics"
+          ],
+          "ballpark": "$4.50 – $8.50 / sq ft commercial ceiling",
+          "slides": [
+            {
+              "type": "before",
+              "label": "TILE STAGING",
+              "src": "images/projects/ceiling_commercial_prep.webp",
+              "caption": "Commercial acoustic ceiling overhaul in progress with fresh replacement panels staged across the concourse."
+            },
+            {
+              "type": "after",
+              "label": "COMPLETED GRID ✓",
+              "src": "images/projects/ceiling_commercial_finished.webp",
+              "caption": "Finished commercial suspended drop ceiling spanning full venue concourse with clean fixture and register integration."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drywall",
+      "name": "Drywall & Finishing",
+      "icon": "📐",
+      "tagline": "5/8\" Type X board, 20ga steel stud backing, Durabond 90 setting-type hot mud, and paint-ready Level 4/5 smooth feather finishes.",
+      "projects": [
+        {
+          "id": "drywall-commercial-infill",
+          "title": "Commercial Cavity Infill & Level 4/5 Smooth Finish",
+          "location": "Schofield / Wausau, WI",
+          "scope": "Commercial recessed wall cavity closure beside live security/power panels: 20-gauge steel stud backing, 5/8\" Type X Sheetrock, USG setting-type hot-mud taping, and 3-coat Level 4/5 feathered smooth finish.",
+          "specs": [
+            "20-gauge steel stud structural backing fastened inside cavity",
+            "5/8\" Type X fire-rated gypsum board cut tight to panels",
+            "Setting-type hot mud (non-shrink pre-fill) & paper joint tape",
+            "Level 4/5 feathered skim coat sanded flush and paint-ready"
+          ],
+          "ballpark": "$450 – $950 commercial patch • $2.80–$4.50/sf full hang",
+          "slides": [
+            {
+              "type": "before",
+              "label": "OPEN CAVITY & BACKING",
+              "src": "images/projects/charter_drywall/cavity_before_clean.jpg",
+              "caption": "Open recessed wall cavity with 20ga steel stud framing right beside commercial electrical cabinets."
+            },
+            {
+              "type": "after",
+              "label": "LEVEL 4/5 FLUSH FINISH ✓",
+              "src": "images/projects/charter_drywall/drywall_finished_opt.webp",
+              "caption": "Closed, hot-mud taped, and feathered to an invisible Level 4/5 flush finish ready for final paint."
             }
           ]
         }
@@ -178,36 +280,42 @@
     },
     {
       "id": "decks",
-      "name": "Custom Decks & Stairs",
+      "name": "Decks & Custom Stairs",
       "icon": "🪵",
-      "tagline": "Below-frost concrete footings, treated timber carrying beams, custom 2x12 stair stringers, and composite decking.",
+      "tagline": "48-inch frost-line piers, heavy treated framing, custom 2x12 stair stringers, solid railings, and treated or composite decking.",
       "featured_video": "videos/deck_8820_lake_road.mp4",
       "projects": [
         {
-          "id": "deck-stairs-8820",
-          "title": "Custom 2x12 Treated Stair Stringers & Composite Deck",
-          "location": "Wisconsin Rapids, WI (8820 Lake Road)",
-          "scope": "Precision-cut pressure-treated 2x12 stair stringers with uniform 7-inch rise and 11-inch run geometry, grooved composite treads, enclosed risers, and rigid handrail.",
+          "id": "deck-treated-stairs",
+          "title": "Treated Timber Deck, Custom Stairs & Guardrails",
+          "location": "Wisconsin Rapids, WI",
+          "scope": "Heavy-duty pressure-treated rear deck featuring custom-cut 2x12 stair stringers with uniform code rise/run geometry, enclosed risers, through-bolted guardrail posts, and clean continuous rail cap.",
           "specs": [
-            "Custom-cut Southern yellow pine treated 2x12 stair stringers",
-            "Uniform 7-inch rise and 11-inch run code-compliant geometry",
-            "Grooved composite surface boards with concealed clip fasteners",
-            "Through-bolted structural guardrail posts and continuous drink rail cap"
+            "48\" below-frost structural footings & solid beam support",
+            "Precision-cut 2x12 pressure-treated stair stringers (7\" rise / 11\" run)",
+            "Rigid through-bolted railing posts and code-spaced balusters",
+            "Available in treated timber or capped composite (Trex / TimberTech)"
           ],
-          "ballpark": "$35 – $55 / sq ft (treated) • $70 – $110 / sq ft (composite)",
+          "ballpark": "$38 – $58 / sq ft (treated) • $70 – $110 / sq ft (composite)",
           "video": "videos/deck_8820_lake_road.mp4",
           "slides": [
             {
               "type": "before",
-              "label": "STRINGER FRAMING",
-              "src": "images/projects/deck_8820_framing.webp",
-              "caption": "Precision-cut 2x12 pressure-treated stair stringers, structural support posts, and ledger layout."
+              "label": "STAIR & RAILING BUILD",
+              "src": "images/projects/deck_stair_install.webp",
+              "caption": "Final stair tread installation and guardrail alignment along sliding patio door entry."
             },
             {
               "type": "after",
-              "label": "FINISHED DECK & STAIRS ✓",
-              "src": "images/projects/deck_8820_finished.webp",
-              "caption": "Completed composite deck and stairs with concealed fasteners, enclosed risers, and solid perimeter railings."
+              "label": "FINISHED STAIRS & ENTRY ✓",
+              "src": "images/projects/deck_finished_stairs.webp",
+              "caption": "Completed wraparound step entry with enclosed risers, tight miters, and solid timber railings."
+            },
+            {
+              "type": "after",
+              "label": "FULL ELEVATION ✓",
+              "src": "images/projects/deck_wide_elevation.webp",
+              "caption": "Full rear elevation showing straight rail lines, beam support, and finished deck span."
             }
           ]
         }
@@ -217,123 +325,59 @@
       "id": "remodels",
       "name": "Remodels & Carpentry",
       "icon": "🔨",
-      "tagline": "Structural rot teardowns, front portico rebuilds, and commercial renovations.",
-      "featured_video": "videos/commercial_remodel_elks.mp4",
+      "tagline": "Structural rot repairs, front portico rebuilds, kitchen cabinetry & tile installs, and interior residential/commercial renovations.",
       "projects": [
         {
-          "id": "remodel-portico-rot-rebuild",
-          "title": "Front Porch Load-Bearing Rot Teardown & Portico Rebuild",
-          "location": "Wood County, WI (Winter Overhaul)",
-          "scope": "Winter entry overhaul: temporary structural shoring, demolition of water-damaged load-bearing porch overhang beams, new treated structural posts, rafter collar ties, R-Matte Plus-3 rigid foam insulation board, and rebuilt pediment framing.",
+          "id": "remodel-portico-rot",
+          "title": "Front Porch Load-Bearing Rot Teardown & Rebuild",
+          "location": "Wood County, WI",
+          "scope": "Winter structural rescue: pipe scaffolding & temporary shoring, surgical teardown of severely decayed load-bearing porch header beams, new treated posts, R-Matte Plus-3 rigid foam barrier, and rebuilt gable framing.",
           "specs": [
-            "Heavy pipe scaffolding and structural temporary shoring during sub-zero freeze",
-            "Surgical removal of rotted timber beams and rotted rafter tails back to sound lumber",
-            "New treated structural support posts and rebuilt gable header framing",
-            "R-Matte Plus-3 rigid foam continuous insulation barrier and gable ties"
+            "Temporary structural shoring engineered for winter snow loads",
+            "Complete removal of decayed header beams back to sound framing",
+            "New treated structural support posts and rebuilt pediment header",
+            "R-Matte Plus-3 continuous rigid insulation and weather sealing"
           ],
           "ballpark": "$3,800 – $7,200 turnkey structural rebuild",
           "slides": [
             {
               "type": "before",
-              "label": "ROT TEARDOWN",
+              "label": "LOAD-BEARING ROT",
               "src": "images/projects/portico_rebuild/IMG_5851.webp",
-              "caption": "Severe moisture rot and wood decay uncovered in load-bearing front porch header beam."
+              "caption": "Severe moisture decay uncovered inside the load-bearing front porch overhang header beam."
             },
             {
               "type": "after",
-              "label": "RECONSTRUCTED PORTICO ✓",
+              "label": "SHORING & REBUILT PORTICO ✓",
               "src": "images/projects/portico_rebuild/IMG_5934.webp",
-              "caption": "Reconstructed portico gable framing with treated posts, rigid foam insulation, and new rafters."
+              "caption": "Reconstructed front portico with new treated structural posts, header framing, and R-Matte rigid foam insulation."
             }
           ]
         },
         {
-          "id": "remodel-commercial-elks",
-          "title": "Commercial Remodel & Structural Demolition",
-          "location": "Wisconsin Rapids, WI (Elks Club)",
-          "scope": "Commercial interior renovation: interior partition demolition, steel stud framing, utility rough-ins, drywall, and structural modifications.",
-          "specs": [
-            "Commercial dust-containment barriers and safety barricades",
-            "Structural timber and metal partition wall framing modifications",
-            "Heavy commercial subfloor leveling and electrical coordination",
-            "Turnkey completion meeting local commercial building codes"
-          ],
-          "ballpark": "$6,500 – $18,000 commercial package",
-          "video": "videos/commercial_remodel_elks.mp4",
-          "slides": [
-            {
-              "type": "before",
-              "label": "DEMOLITION & STAGING",
-              "src": "images/projects/remodel_elks_prep.webp",
-              "caption": "Commercial interior partition demolition and framing staging at the Elks Club."
-            },
-            {
-              "type": "after",
-              "label": "COMPLETED WORK ✓",
-              "src": "images/projects/remodel_elks_finished.webp",
-              "caption": "Renovated commercial interior space ready for occupancy."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "siding",
-      "name": "Siding, Windows & Trim",
-      "icon": "🏠",
-      "tagline": "Two-story siding replacements, on-site 10-ft brake metal window casing wraps, and exterior envelope sealing.",
-      "projects": [
-        {
-          "id": "siding-two-story-overhaul",
-          "title": "Two-Story Siding Tear-Off & Custom Brake Metal",
+          "id": "remodel-kitchen-interior",
+          "title": "Kitchen Cabinets, Subway Tile Backsplash & LVP Remodel",
           "location": "Central Wisconsin",
-          "scope": "Complete siding tear-off down to silver foil-faced rigid insulation, installation of slate blue lap siding, wide white corner posts, continuous vented soffits, and on-site custom aluminum trim.",
+          "scope": "Clean interior kitchen refresh: new white shaker wall and base cabinetry, marble-vein countertops, stainless undermount/drop-in sink & high-arc faucet, classic white subway tile backsplash, and waterproof LVP flooring.",
           "specs": [
-            "Complete exterior siding stripped down to silver foil-faced foam insulation board",
-            "Slate blue exterior lap siding with wide white corner trim posts",
-            "On-site precision 10-ft aluminum brake-metal window casing wraps with hemmed returns",
-            "Continuous vented soffits and aluminum fascia wraps"
+            "Plumb & level white shaker upper and base cabinet installation",
+            "New countertops, deep stainless steel sink, and pull-down faucet",
+            "Full white subway tile backsplash cut tight to trim & outlets",
+            "Durable wood-grain waterproof LVP flooring throughout"
           ],
-          "ballpark": "$14,000 – $24,000 whole-house exterior envelope",
+          "ballpark": "$6,500 – $14,500 turnkey kitchen refresh",
           "slides": [
             {
-              "type": "before",
-              "label": "TEAR-OFF SUBSTRATE",
-              "src": "images/projects/IMG_4349.webp",
-              "caption": "Complete exterior siding stripped down to silver foil-faced foam insulation board substrate prior to siding install."
+              "type": "after",
+              "label": "CABINETS & BACKSPLASH ✓",
+              "src": "images/projects/kitchen_remodel_main.webp",
+              "caption": "Completed white shaker cabinetry, subway tile backsplash, countertop & sink install, and LVP floor."
             },
             {
               "type": "after",
-              "label": "COMPLETED SIDING ✓",
-              "src": "images/projects/IMG_4801.webp",
-              "caption": "Completed exterior showing dark slate blue lap siding, wide white corner posts, and custom window casing trim."
-            }
-          ]
-        },
-        {
-          "id": "siding-brake-metal-scalloped-gable",
-          "title": "On-Site 10-ft Brake Metal & Scalloped Gables",
-          "location": "Central Wisconsin",
-          "scope": "On-site 10-foot brake metal window casing wraps, white scalloped shake siding on upper gables, continuous vented soffits, and aluminum fascia wraps.",
-          "specs": [
-            "On-site precision aluminum sheet metal bending on 10-foot brake",
-            "Hemmed aluminum casing wrap around replacement windows with polyurethane weather seal",
-            "White scalloped decorative shake siding accenting upper gables",
-            "Continuous perforated vinyl soffit panels for intake ventilation"
-          ],
-          "ballpark": "$3,500 – $6,500 gable & trim overhaul",
-          "slides": [
-            {
-              "type": "before",
-              "label": "10-FT BRAKE FABRICATION",
-              "src": "images/projects/custom_brake_metal_5881.webp",
-              "caption": "Precision aluminum sheet metal bending on 10-foot brake, encasing exterior window frames with clean hemmed returns."
-            },
-            {
-              "type": "after",
-              "label": "SCALLOPED GABLE & TRIM ✓",
-              "src": "images/projects/IMG_4802.webp",
-              "caption": "Upper gable detail showing white scalloped shake siding, continuous vented soffits, and aluminum fascia wraps."
+              "label": "FULL KITCHEN VIEW ✓",
+              "src": "images/projects/kitchen_remodel_wide.webp",
+              "caption": "Wide view of finished kitchen layout, centered window trim, and continuous flooring."
             }
           ]
         }

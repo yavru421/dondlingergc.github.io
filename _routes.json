@@ -4,24 +4,19 @@
     "/*"
   ],
   "exclude": [
-    "/images/*",
-    "/img/*",
+    "/_framework/*",
     "/css/*",
     "/js/*",
-    "/lib/*",
-    "/_framework/*",
-    "/blueprints/*",
+    "/images/*",
+    "/videos/*",
     "/data/*",
-    "/.well-known/mcp.json",
+    "/favicon.ico",
     "/*.png",
-    "/*.webp",
     "/*.jpg",
-    "/*.jpeg",
+    "/*.webp",
     "/*.svg",
-    "/*.ico",
-    "/*.css",
-    "/*.js",
-    "/*.woff",
-    "/*.woff2"
+    "/*.mp4",
+    "/*.wasm",
+    "/*.dat"
   ]
 }

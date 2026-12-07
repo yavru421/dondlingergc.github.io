@@ -3,76 +3,224 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Dondlinger GC | Central Wisconsin General Contractor</title>
-  <meta name="description" content="Dondlinger General Contracting LLC — Central Wisconsin certified dwelling contractor specializing in Drywall, Concrete Flatwork, Framing, Remodels, and Roofing across Wisconsin Rapids, Stevens Point, and Wood County.">
-  <meta name="theme-color" content="#000000">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Dondlinger GC | Central Wisconsin General Contractor">
-  <meta property="og:description" content="Drywall, Concrete Flatwork, Framing, Remodels, and Roofing. Real Wisconsin project proof, authentic jobsite videos, and transparent turnkey packages.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://dondlingergc.com">
-  <meta property="og:image" content="images/projects/concrete_cooper_finished.webp">
-
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="css/style.css?v=3.1.0">
-  <script src="js/app.js?v=3.1.0" defer></script>
+  <base href="/" />
+  <link rel="modulepreload" id="dgc-dotnet-entry" href="_framework/dotnet.dsw60dcy0s.js" />
+  <title>Dondlinger General Contracting LLC | Concrete, Framing, Siding, Decks &amp; Remodels in Central WI</title>
+  <meta name="description" content="Licensed &amp; insured general contractor serving Wisconsin Rapids, Stevens Point, Plover &amp; Marshfield. 4,000 PSI concrete flatwork, structural additions, siding, steel ceilings, drywall, decks &amp; remodels. Call or text (715) 459-3050.">
+  <meta name="theme-color" content="#090d11">
+  <link rel="icon" type="image/png" href="dgc_logo_mark.png">
+  <link rel="apple-touch-icon" href="dgc_logo_mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=6.0.0">
 </head>
 <body>
-  <div class="app-container" style="position:relative;">
-    <!-- Sticky App Header -->
+  <div id="app">
+    <!-- Instant Paint Shell matching Blazor Layout -->
     <header class="app-header">
-      <div class="brand-wrap">
-        <a href="#root" class="brand-name" onclick="showRootView()">
-          <span>Dondlinger GC</span>
-          <span class="green-dot"></span>
+      <div class="header-inner">
+        <a href="#root" class="brand-lockup">
+          <img src="dgc_logo_mark.png" alt="Dondlinger General Contracting LLC" class="brand-logo" width="42" height="36">
+          <div class="brand-titles">
+            <span class="brand-name">DONDLINGER GENERAL CONTRACTING</span>
+            <span class="brand-sub">CENTRAL WISCONSIN • LICENSED &amp; INSURED</span>
+          </div>
         </a>
-        <span class="brand-territory">Central Wisconsin</span>
-      </div>
-
-      <div style="display:flex;align-items:center;gap:8px;">
-        <!-- Prominent In-Your-Face Header Chat Trigger -->
-        <button id="header-chat-btn" class="btn-header-chat" onclick="toggleChatDropdown()" aria-label="Open Live Dispatch Chat">
-          <span class="chat-live-pulse"></span>
-          <span class="chat-btn-label">💬 Live Chat</span>
-        </button>
-
-        <a href="tel:7154593050" class="btn-header-call" aria-label="Call Dondlinger General Contracting">
-          <span>📞 (715) 459-3050</span>
-        </a>
+        <div class="header-actions">
+          <a href="tel:7154593050" class="btn-header-call">
+            <span>📞</span>
+            <span class="call-num-full">(715) 459-3050</span>
+            <span class="call-num-short">Call</span>
+          </a>
+        </div>
       </div>
     </header>
-
-    <!-- Header Dropdown Chat Panel (Smooth Slide-Down Drawer) -->
-    <div id="chat-dropdown" class="chat-dropdown-panel" style="display:none;" role="dialog" aria-label="3-Way Live Dispatch Chat">
-      <div class="chat-dropdown-header">
-        <div class="chat-header-info">
-          <div class="chat-header-title">
-            <span>DGC 3-Way Dispatch</span>
-            <span class="chat-live-badge">🟢 LIVE</span>
+    <main class="stage-container">
+      <div class="view-stage">
+        <section class="contractor-hero-card">
+          <div class="hero-copy">
+            <div class="hero-status-pill">
+              <span class="live-pulse"></span>
+              <span>WISCONSIN SPS 321 CERTIFIED CONTRACTOR</span>
+            </div>
+            <h1 class="hero-main-title">
+              Built to Hold Up Through<br>
+              <span class="text-green">Wisconsin Winters.</span>
+            </h1>
+            <p class="hero-body-text">
+              Loading authentic Central Wisconsin project portfolio &amp; quote tools... Call or text <a href="tel:7154593050" style="color:#22c55e;font-weight:700;">(715) 459-3050</a> anytime.
+            </p>
           </div>
-          <div class="chat-header-sub">Client • Worker AI • John Dondlinger (Owner)</div>
-        </div>
-        <button class="chat-close-btn" onclick="toggleChatDropdown()" aria-label="Close Chat">✕</button>
+        </section>
       </div>
-
-      <div id="chat-messages-container" class="chat-messages-container">
-        <!-- Injected via app.js -->
-      </div>
-
-      <form id="chat-input-form" class="chat-input-form" onsubmit="handleChatSend(event)">
-        <input type="text" id="chat-input-field" class="chat-input-field" placeholder="Ask John or crew about your project..." autocomplete="off" required>
-        <button type="submit" id="chat-send-btn" class="chat-send-btn" aria-label="Send Message">
-          <span>➤</span>
-        </button>
-      </form>
-    </div>
-
-    <!-- Dynamic Breadcrumb Navigation Bar -->
-    <nav id="breadcrumb-bar" class="breadcrumb-bar" style="display:none;" aria-label="Breadcrumb Navigation"></nav>
-
-    <!-- Main Dynamic Interactive Stage -->
-    <main id="stage-view" role="main"></main>
+    </main>
   </div>
+
+  <script>
+    window.dgcBridge = {
+      _chatTtlMs: 2 * 60 * 60 * 1000, // 2-hour sliding session TTL
+      getOrCreateChatSession: function () {
+        const now = Date.now();
+        let sid = localStorage.getItem('dgc_chat_sid');
+        const lastActive = parseInt(localStorage.getItem('dgc_chat_last_active') || '0', 10);
+        if (!sid || !lastActive || (now - lastActive) > this._chatTtlMs) {
+          sid = 'sid_' + now.toString(36) + '_' + Math.random().toString(36).substring(2, 6);
+          localStorage.setItem('dgc_chat_sid', sid);
+          localStorage.setItem('dgc_chat_last_active', String(now));
+          localStorage.removeItem('dgc_chat_contact');
+          localStorage.removeItem('dgc_chat_has_sent');
+        }
+        return sid;
+      },
+      touchChatSession: function () {
+        localStorage.setItem('dgc_chat_last_active', String(Date.now()));
+      },
+      resetChatSession: function () {
+        const now = Date.now();
+        const sid = 'sid_' + now.toString(36) + '_' + Math.random().toString(36).substring(2, 6);
+        localStorage.setItem('dgc_chat_sid', sid);
+        localStorage.setItem('dgc_chat_last_active', String(now));
+        localStorage.removeItem('dgc_chat_contact');
+        localStorage.removeItem('dgc_chat_has_sent');
+        return sid;
+      },
+      getChatContact: function () {
+        return localStorage.getItem('dgc_chat_contact') || '';
+      },
+      setChatContact: function (val) {
+        const clean = (val || '').trim();
+        if (clean) {
+          localStorage.setItem('dgc_chat_contact', clean);
+        } else {
+          localStorage.removeItem('dgc_chat_contact');
+        }
+      },
+      getChatHasSent: function () {
+        return localStorage.getItem('dgc_chat_has_sent') === '1';
+      },
+      setChatHasSent: function (flag) {
+        if (flag) {
+          localStorage.setItem('dgc_chat_has_sent', '1');
+        } else {
+          localStorage.removeItem('dgc_chat_has_sent');
+        }
+      },
+      getLocationHash: function () {
+        return window.location.hash || '';
+      },
+      scrollToElement: function (id) {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      },
+      scrollChatBottom: function () {
+        const el = document.getElementById('chat-messages-container');
+        if (el) el.scrollTop = el.scrollHeight;
+      },
+      previewPhotos: function (input) {
+        const rail = document.getElementById('photo-preview-rail');
+        if (!rail) return;
+        rail.innerHTML = '';
+        const files = Array.from((input && input.files) || []).slice(0, 3);
+        files.forEach(file => {
+          const reader = new FileReader();
+          reader.onload = ev => {
+            const img = document.createElement('img');
+            img.src = ev.target.result;
+            img.style.width = '56px';
+            img.style.height = '56px';
+            img.style.objectFit = 'cover';
+            img.style.borderRadius = '6px';
+            img.style.border = '1px solid #22c55e';
+            rail.appendChild(img);
+          };
+          reader.readAsDataURL(file);
+        });
+      },
+      clearPhotoInput: function () {
+        const input = document.getElementById('leadPhotoInput');
+        if (input) input.value = '';
+        const rail = document.getElementById('photo-preview-rail');
+        if (rail) rail.innerHTML = '';
+      },
+      submitLeadForm: async function (name, contact, city, service, notes) {
+        try {
+          const formData = new FormData();
+          formData.append('lead_type', 'client');
+          formData.append('origin', 'dondlingergc.com (Unified v6.0)');
+          formData.append('name', name);
+          formData.append('contact', contact);
+          formData.append('city', city);
+          formData.append('service', service);
+          formData.append('notes', notes);
+
+          const input = document.getElementById('leadPhotoInput');
+          const files = Array.from((input && input.files) || []).slice(0, 3);
+          files.forEach((file, idx) => {
+            formData.append('photo_' + idx, file, file.name);
+          });
+
+          const res = await fetch('/api/dispatch', { method: 'POST', body: formData });
+          if (!res.ok) {
+            return { ok: false, error: 'HTTP ' + res.status };
+          }
+          const data = await res.json().catch(() => ({}));
+          return { ok: true, lead_id: data.lead_id || null };
+        } catch (err) {
+          return { ok: false, error: err && err.message ? err.message : 'Network error' };
+        }
+      }
+    };
+
+    (function () {
+      if (!('serviceWorker' in navigator)) return;
+      var ctrl = navigator.serviceWorker.controller;
+      var wasLegacyCtrl = false;
+      try {
+        wasLegacyCtrl = !!(ctrl && new URL(ctrl.scriptURL).pathname === '/service-worker.js');
+      } catch (_) {}
+
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        var jobs = [];
+        regs.forEach(function (reg) {
+          var workers = [reg.active, reg.waiting, reg.installing];
+          var isLegacyRootSw = workers.some(function (w) {
+            if (!w || !w.scriptURL) return false;
+            try { return new URL(w.scriptURL).pathname === '/service-worker.js'; } catch (_) { return false; }
+          });
+          if (isLegacyRootSw) {
+            jobs.push(reg.unregister());
+          }
+        });
+        if ('caches' in window) {
+          jobs.push(caches.keys().then(function (keys) {
+            return Promise.all(keys.filter(function (k) {
+              return k.indexOf('offline-cache-') === 0;
+            }).map(function (k) { return caches.delete(k); }));
+          }));
+        }
+        return Promise.all(jobs);
+      }).then(function () {
+        if (wasLegacyCtrl && !sessionStorage.getItem('dgc_sw_cleared')) {
+          sessionStorage.setItem('dgc_sw_cleared', '1');
+          location.reload();
+        }
+      }).catch(function () {});
+    })();
+  </script>
+  <script src="_framework/blazor.webassembly.66stpp682q.js" autostart="false"></script>
+  <script>
+    (function () {
+      var dotnetEntry = document.getElementById('dgc-dotnet-entry');
+      var dotnetHref = dotnetEntry ? dotnetEntry.getAttribute('href') : null;
+      Blazor.start({
+        loadBootResource: function (type, name) {
+          if (type === 'dotnetjs' && name === 'dotnet.js' && dotnetHref && dotnetHref.indexOf('#[') === -1) {
+            return dotnetHref;
+          }
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -26,7 +26,7 @@ const TURNKEY_PACKAGES = {
       {
         id: 'curved-walkway-retaining',
         title: 'Curved Entry Walkway & Dry-Stack Stone Wall Reset',
-        tag: 'Authentic Cooper Job Baseline',
+        tag: 'Curved Walkway & Retaining Wall',
         price: '$3,200 – $5,400 turnkey',
         featured: true,
         specs: [
@@ -68,13 +68,44 @@ const TURNKEY_PACKAGES = {
       }
     ]
   },
+  drywall: {
+    tradeName: 'Drywall & Steel Ceilings',
+    packages: [
+      {
+        id: 'prorib-garage-liner-soffit',
+        title: 'Insulated Garage Ceiling & Pro-Rib Steel Liner Package',
+        tag: 'Bright-White 29ga Steel',
+        price: '$3,200 – $6,200 turnkey',
+        featured: true,
+        specs: [
+          'Custom 2x4 suspended mechanical platform cradle around overhead HVAC',
+          'Closed-cell spray foam flash thermal seal & R-19 insulation barrier',
+          'Bright white 29-gauge Pro-Rib steel ceiling liner panels with color-matched screws',
+          'Precision J-channel perimeter trim with integrated mechanical access'
+        ]
+      },
+      {
+        id: 'drywall-hang-level5-finish',
+        title: 'Drywall Hanging, Taping & Level 4/5 Smooth Finish',
+        tag: 'Residential & Commercial',
+        price: '$2.80 – $4.50 / sq ft turnkey',
+        featured: false,
+        specs: [
+          'Moisture-resistant & fire-rated 5/8" Type X board installation',
+          'Paper-faced metal corner bead and fiberglass mesh/paper joint taping',
+          'Brown-bag Durabond 90 non-shrink structural pre-fill on deep joints',
+          'Sanded paint-ready Level 4 or full skim-coat Level 5 finish'
+        ]
+      }
+    ]
+  },
   decks: {
     tradeName: 'Custom Decks & Heavy Stairs',
     packages: [
       {
         id: 'stair-stringer-rebuild',
         title: 'Custom 2x12 Treated Stair Stringers & Landings',
-        tag: '8820 Lake Road Baseline',
+        tag: 'Heavy Timber & Composite Stairs',
         price: '$2,400 – $4,200 turnkey',
         featured: true,
         specs: [
@@ -120,7 +151,7 @@ const TURNKEY_PACKAGES = {
       {
         id: 'two-story-addition-shell',
         title: 'Two-Story Residential Addition & Shell Enclosure',
-        tag: 'Dickman Addition Baseline',
+        tag: 'Two-Story Structural Shell',
         price: '$180 – $310 / sq ft turnkey shell',
         featured: true,
         specs: [
@@ -194,7 +225,7 @@ const TURNKEY_PACKAGES = {
       {
         id: 'commercial-interior-remodel',
         title: 'Commercial Interior Framing & Demolition',
-        tag: 'Elks Club Baseline',
+        tag: 'Light Commercial Renovation',
         price: '$6,500 – $18,000 commercial package',
         featured: false,
         specs: [
@@ -245,7 +276,7 @@ const TURNKEY_PACKAGES = {
 // ==========================================================================
 document.addEventListener('DOMContentLoaded', async () => {
   try {
-    const res = await fetch('data/projects.json?v=3.0.0');
+    const res = await fetch('data/projects.json?v=3.3.0');
     appData = await res.json();
   } catch (e) {
     console.warn('Projects data fallback notice:', e);
@@ -335,7 +366,7 @@ function showRootView(updateHash = true) {
         </h1>
         
         <p class="hero-body-text">
-          Owner-operated contracting by <strong>John Dondlinger</strong>. We deliver commercial & residential <strong>4,000 PSI concrete flatwork</strong> (hand-tooled joints, zero saw cuts), <strong>structural framing & additions</strong>, <strong>Level 4/5 drywall & soffits</strong>, <strong>custom decks</strong>, and <strong>remodels</strong> across Wisconsin Rapids, Stevens Point, and Wood County.
+          <strong>Dondlinger General Contracting LLC</strong> delivers commercial & residential <strong>4,000 PSI concrete flatwork</strong> (hand-tooled joints, zero saw cuts), <strong>structural framing & additions</strong>, <strong>Level 4/5 drywall & soffits</strong>, <strong>custom decks</strong>, and <strong>remodels</strong> across Wisconsin Rapids, Stevens Point, and Wood County.
         </p>
 
         <!-- Authentic Jobsite Featured Image -->
@@ -358,7 +389,7 @@ function showRootView(updateHash = true) {
           </div>
           <div class="trust-badge">
             <span class="trust-icon">⚡</span>
-            <span>Direct Owner Access</span>
+            <span>Direct Contractor Dispatch</span>
           </div>
           <div class="trust-badge">
             <span class="trust-icon">🛡️</span>
@@ -510,7 +541,7 @@ function showRootView(updateHash = true) {
           <div class="card-icon">💬</div>
           <div class="card-info">
             <span class="card-title" style="color:var(--accent-green);">3-Way Live Dispatch Chat</span>
-            <span class="card-sub">Chat directly with John Dondlinger (Owner) & crew from your browser</span>
+            <span class="card-sub">Chat directly with Dondlinger General Contracting estimating & field crew</span>
           </div>
         </div>
         <span class="card-arrow" style="color:var(--accent-green);">⚡</span>
@@ -520,10 +551,10 @@ function showRootView(updateHash = true) {
       <div class="quick-call-strip">
         <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">Have a project starting in Central Wisconsin?</div>
         <a href="tel:7154593050" class="btn-direct-dial">
-          <span>📞 Call or Text John Directly: (715) 459-3050</span>
+          <span>📞 Call or Text DGC Directly: (715) 459-3050</span>
         </a>
         <div style="font-size:11px;color:var(--text-dim);margin-top:10px;line-height:1.4;">
-          🛡️ Licensed, insured & personally built on every jobsite. Zero sales reps, zero middleman markups.
+          🛡️ Licensed, insured & built to code on every jobsite. Zero sales reps, zero middleman markups.
         </div>
       </div>
     </div>
@@ -680,8 +711,8 @@ function showTradeView(tradeId, updateHash = true) {
             <a href="#estimations" class="btn-action-quote" onclick="startQuoteForPackage('${tradeId}', '${encodeURIComponent(proj.title)}')">
               📷 Get Written Quote
             </a>
-            <a href="sms:+17154593050?body=${encodeURIComponent('Hi John, I saw your ' + proj.title + ' project on your website. Can we talk about my job?')}" class="btn-action-text">
-              💬 Text John
+            <a href="sms:+17154593050?body=${encodeURIComponent('Hi Dondlinger General Contracting, I saw your ' + proj.title + ' project on your website. Can we talk about my job?')}" class="btn-action-text">
+              💬 Text DGC
             </a>
           </div>
         </div>
@@ -763,6 +794,7 @@ function showEstimationsView(updateHash = true) {
 
         <div class="trade-pill-selector">
           <button class="trade-pill ${currentPackageTrade === 'concrete' ? 'active' : ''}" onclick="selectPackageTrade('concrete')">🧱 Concrete</button>
+          <button class="trade-pill ${currentPackageTrade === 'drywall' ? 'active' : ''}" onclick="selectPackageTrade('drywall')">📐 Drywall</button>
           <button class="trade-pill ${currentPackageTrade === 'decks' ? 'active' : ''}" onclick="selectPackageTrade('decks')">🪵 Decks</button>
           <button class="trade-pill ${currentPackageTrade === 'framing' ? 'active' : ''}" onclick="selectPackageTrade('framing')">🏗️ Framing</button>
           <button class="trade-pill ${currentPackageTrade === 'remodels' ? 'active' : ''}" onclick="selectPackageTrade('remodels')">🔨 Remodels</button>
@@ -800,22 +832,13 @@ function showEstimationsView(updateHash = true) {
 
   html += `
         </div>
-
-        <!-- PourReady Kiosk Link -->
-        <a href="https://calc.dondlingergc.com" target="_blank" rel="noopener" class="pourready-banner" style="margin-top:14px;">
-          <div>
-            <div style="font-size:14px;font-weight:800;color:#f97316;">🧱 Launch PourReady™ Concrete Volume Calculator</div>
-            <div style="font-size:11px;color:#a1a1aa;margin-top:2px;">Calculate exact cubic yards for slabs, footings, and walls (calc.dondlingergc.com)</div>
-          </div>
-          <span style="color:#f97316;font-size:18px;font-weight:800;">→</span>
-        </a>
       </div>
 
       <!-- Step 2: Request Written Measure Form -->
       <div class="quote-form-wrap" id="quote-form-section">
         <div style="font-size:16px;font-weight:800;color:#fff;">Step 2: Request Your Written Quote</div>
         <div style="font-size:12px;color:var(--text-muted);line-height:1.4;">
-          Snap 1–3 photos of your space. John reviews all specs and follows up promptly.
+          Snap 1–3 photos of your space. Dondlinger General Contracting reviews all specs and follows up promptly.
         </div>
 
         <div id="lead-status-box" class="status-alert"></div>
@@ -855,7 +878,7 @@ function showEstimationsView(updateHash = true) {
           <div id="photo-preview-rail" style="display:flex;gap:6px;overflow-x:auto;margin-top:6px;"></div>
 
           <button type="submit" id="btn-submit-quote" class="btn-submit-lead" style="margin-top:10px;">
-            <span>🚀 Send Quote Request to John</span>
+            <span>🚀 Send Quote Request</span>
           </button>
         </form>
       </div>
@@ -948,23 +971,32 @@ async function handleLeadSubmit(e) {
 
   try {
     const res = await fetch('/api/dispatch', { method: 'POST', body: formData });
-    if (res.ok) {
-      const data = await res.json().catch(() => ({}));
-      if (data && data.lead_id) leadId = data.lead_id;
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
     }
+    const data = await res.json().catch(() => ({}));
+    if (data && data.lead_id) leadId = data.lead_id;
+
+    alertBox.className = 'status-alert success';
+    alertBox.innerHTML = `✅ <strong>Quote Request Received! Ref #${leadId}</strong><br>Thank you ${name}! Dondlinger General Contracting will review your project details and follow up promptly.`;
+
+    btn.textContent = `✅ Sent! Ref #${leadId}`;
+    btn.style.background = '#16a34a';
+
+    document.getElementById('leadCaptureForm').reset();
+    document.getElementById('photo-preview-rail').innerHTML = '';
+    selectedPhotos = [];
   } catch (err) {
     console.warn('Dispatch network log:', err);
+    alertBox.className = 'status-alert error';
+    alertBox.style.display = 'block';
+    alertBox.style.borderColor = '#ef4444';
+    alertBox.style.background = 'rgba(239, 68, 68, 0.12)';
+    alertBox.style.color = '#fca5a5';
+    alertBox.innerHTML = `⚠️ <strong>Connection interrupted while sending your request.</strong><br>Your form details are still saved below—please tap Retry or <a href="sms:+17154593050" style="color:#4ade80;text-decoration:underline;font-weight:700;">text (715) 459-3050 directly</a>.`;
+    btn.disabled = false;
+    btn.textContent = '🔄 Retry Sending Quote Request';
   }
-
-  alertBox.className = 'status-alert success';
-  alertBox.innerHTML = `✅ <strong>Quote Request Received! Ref #${leadId}</strong><br>Thank you ${name}! John Dondlinger will review your project details and follow up promptly.`;
-
-  btn.textContent = `✅ Sent! Ref #${leadId}`;
-  btn.style.background = '#16a34a';
-
-  document.getElementById('leadCaptureForm').reset();
-  document.getElementById('photo-preview-rail').innerHTML = '';
-  selectedPhotos = [];
 }
 
 // ==========================================================================
@@ -990,11 +1022,11 @@ function showContactView(updateHash = true) {
           <div class="contact-card-icon">📞</div>
           <div>
             <div style="font-size:16px;font-weight:800;color:#fff;">(715) 459-3050</div>
-            <div style="font-size:12px;color:var(--accent-green);font-weight:700;">Tap to Call John Directly</div>
+            <div style="font-size:12px;color:var(--accent-green);font-weight:700;">Tap to Call Dondlinger General Contracting</div>
           </div>
         </a>
 
-        <a href="sms:+17154593050?body=Hi%20John%2C%20I%20have%20a%20project%20in%20Central%20Wisconsin%20and%20would%20like%20to%20get%20an%20estimate." class="contact-card">
+        <a href="sms:+17154593050?body=Hello%20Dondlinger%20General%20Contracting%2C%20I%20have%20a%20project%20in%20Central%20Wisconsin%20and%20would%20like%20to%20get%20an%20estimate." class="contact-card">
           <div class="contact-card-icon">💬</div>
           <div>
             <div style="font-size:16px;font-weight:800;color:#fff;">Text (715) 459-3050</div>
@@ -1006,7 +1038,7 @@ function showContactView(updateHash = true) {
           <div class="contact-card-icon">⚡</div>
           <div>
             <div style="font-size:16px;font-weight:800;color:var(--accent-green);">3-Way Live Dispatch Chat</div>
-            <div style="font-size:12px;color:var(--text-muted);">Instant messaging with John & field team from this device</div>
+            <div style="font-size:12px;color:var(--text-muted);">Instant messaging with DGC estimating & field team from this device</div>
           </div>
         </div>
 
@@ -1109,8 +1141,8 @@ function renderChatUI() {
   if (chatMessagesList.length === 0) {
     container.innerHTML = `
       <div class="chat-bubble worker">
-        <div class="chat-bubble-sender">👷 DGC Dispatch (Crew)</div>
-        <div>Welcome to Dondlinger General Contracting! You're connected to our live 3-way dispatch bridge. Ask any question about pricing, scheduling, or materials. John Dondlinger is alerted directly on his phone.</div>
+        <div class="chat-bubble-sender">👷 DGC Dispatch</div>
+        <div>Welcome to Dondlinger General Contracting LLC! You're connected to our live 3-way dispatch bridge. Ask any question about pricing, scheduling, or materials—our estimating & field dispatch team is alerted directly.</div>
         <div class="chat-bubble-time">Live</div>
       </div>
     `;
@@ -1128,7 +1160,7 @@ function renderChatUI() {
       roleLabel = 'You';
     } else if (roleClass === 'owner') {
       icon = '🛡️';
-      roleLabel = 'John Dondlinger (Owner)';
+      roleLabel = 'Dondlinger General Contracting';
     }
 
     const timeStr = m.created_at ? new Date(m.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
