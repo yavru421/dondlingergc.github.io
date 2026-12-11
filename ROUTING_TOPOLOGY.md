@@ -29,7 +29,7 @@ graph TD
 
     %% Ecosystem & Database
     subgraph Ecosystem_Flow [Dondlinger Digital Database & 15-App Suite]
-        DIGITAL_DB["/dondlingerdigitaldatabase/<br/>(Digital Database Hub & Neural 20Q)"]:::utility
+        DIGITAL_DB["store.dondlingergc.com<br/>(Snaptempo Apps & Tools — replaces retired /dondlingerdigitaldatabase/)"]:::utility
         WAZ["wazweather.dondlingergc.com<br/>(WaZ Weather Telemetry)"]:::utility
         TAP["tap.dondlingergc.com<br/>(TAP Time & Place Verification)"]:::utility
         SKYDROP["skydrop.dondlingergc.com<br/>(SkyDrop Encrypted P2P Transfer)"]:::utility
@@ -69,4 +69,4 @@ graph TD
 | Hero Headline | `🚀 NEW PROJECT / JOB` | `#estimate` (switches to `tab-estimators`) | Client / Homeowner |
 | Hero Headline | `📐 Contractors: Outsource GVSM` | `https://gvsm.dondlingergc.com` (`_blank`) | Contractor B2B Outsource |
 | Estimator Footer | `Builder / Contractor Outsource Portal →` | `./intake.html` | Contractor B2B Wizard |
-| Ecosystem Section | `🌐 Dondlinger Digital Database & 15-App Ecosystem` | `/dondlingerdigitaldatabase/` (`_blank`) | Internal & Utility Suite |
+| Ecosystem Section | `🌐 Apps & Tools Store` | `https://store.dondlingergc.com` (`_blank`) — legacy `/dondlingerdigitaldatabase/*` 301s here | Internal & Utility Suite |

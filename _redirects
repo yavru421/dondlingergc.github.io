@@ -1,3 +1,8 @@
+# Retired: Dondlinger Digital Database replaced by store.dondlingergc.com
+/dondlingerdigitaldatabase https://store.dondlingergc.com/ 301
+/dondlingerdigitaldatabase/ https://store.dondlingergc.com/ 301
+/dondlingerdigitaldatabase/* https://store.dondlingergc.com/ 301
+
 /calc /calc/index.html 200
 /calc/* /calc/index.html 200
 /estimator /calc/index.html 200
